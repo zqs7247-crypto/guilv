@@ -1,0 +1,40 @@
+name: Deploy Guilv website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Restore exact website release
+        run: |
+          curl --fail --location --retry 3 https://github.com/zqs7247-crypto/guilv/releases/download/v1.0.0/guilv.tar.gz --output guilv.tar.gz
+          echo "8fecf7dc1abaa8dc1f010a38fc980f1a11285a0d714b84efadd35364e2e2b104  guilv.tar.gz" | sha256sum -c -
+          mkdir site
+          tar -xzf guilv.tar.gz -C site
+          test -f site/index.html
+          test -f site/audio/24.mp3
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
