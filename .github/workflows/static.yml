@@ -25,15 +25,15 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Restore exact website release
         run: |
-          curl --fail --location --retry 3 https://github.com/zqs7247-crypto/guilv/releases/download/v1.1.0/guilv.tar.gz --output guilv.tar.gz
-          echo "86e430bec0a24173785a8abdcb1615c13824ef5e7c1c7b8b9bf582fc31138389  guilv.tar.gz" | sha256sum -c -
+          curl --fail --location --retry 3 https://github.com/zqs7247-crypto/guilv/releases/download/v1.1.1/guilv.tar.gz --output guilv.tar.gz
+          echo "a377fcadb4aed61e47de2bcad32b653ed9e8ad7d18ade4075811c6b7a9569f5f  guilv.tar.gz" | sha256sum -c -
           mkdir site
           tar -xzf guilv.tar.gz -C site
           test -f site/index.html
           test -f site/audio/24.mp3
           test "$(find site/assets/videos -maxdepth 1 -name '*.mp4' | wc -l)" -eq 24
           test "$(find site/audio -maxdepth 1 -type f | wc -l)" -eq 24
-          grep -q 'waves19-media1229smoothFinal2' site/index.html
+          grep -q 'waves19-fastCache2' site/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
